@@ -9,7 +9,7 @@ body{margin:0;font:16px/1.55 "DM Sans",sans-serif;color:var(--ink);min-height:10
 .wrap{max-width:600px;margin:auto;padding:14px 14px 40px}
 h1,h2,.np{font-family:Fraunces,serif;line-height:1.2;margin:0}h2{font-size:22px;margin-bottom:8px}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .hud{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;flex-wrap:wrap}
 .hud .r{margin-left:auto;display:flex;gap:8px;align-items:center}
 .mt{font-size:16px;padding:2px 7px;border:1px solid #c9d8c6;border-radius:10px;background:#fff}
@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ch:hover{transform:translateX(3px);border-color:#c9a24a}
 .ch.on{background:#e3f3e8;border-color:var(--gr);box-shadow:inset 4px 0 var(--gr)}.ch.on:before{content:"✔ ";color:var(--gr)}
 .gh{font-size:13px;font-weight:800;color:#ae623e;margin:10px 0 0}
-.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.g5 .ch{text-align:center;padding:10px 0}.g5 .ch:before{content:""}.g5 .ch.on:before{content:""}
+.g5,.g4{display:grid;gap:6px}.g5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5 .ch,.g4 .ch{text-align:center;padding:10px 0}.g5 .ch:before,.g4 .ch:before{content:""}.g5 .ch.on:before,.g4 .ch.on:before{content:""}
 .sr{margin-top:14px}.sr p{margin:0 0 6px;font-weight:600}
 fieldset{border:1px solid var(--ln);border-radius:14px;padding:8px;margin:8px 0 0}legend{font-weight:700;padding:0 6px}
 .fld{width:100%;border:2px solid var(--ln);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;margin-top:12px}textarea.fld{min-height:110px}
@@ -108,7 +108,7 @@ window.dataSdk={async init(){return{isOk:true}},async create(p){try{await fetch(
   <section id="ok" class="cen" hidden>
    <div class="bdg"><span>🌟</span></div>
    <h2>Misi tuntas. Makasih ya!</h2>
-   <p>“Aku dengar semuanya. Suaramu bukan cuma kesimpan, tapi bakal dibaca.” Kata Gema, sebelum cahayanya makin terang.</p>
+   <p>“Terima kasih sudah mengisi! Jawabanmu membantu kami memahami anak SMA sekarang.” Kata Gema, sebelum cahayanya makin terang.</p>
    <div class="sh" id="sh2"></div>
   </section>
   <div class="row" style="display:flex;justify-content:flex-end;margin-top:14px"><button id="rs" type="button" style="color:#ae623e;text-decoration:underline;font-size:12px;font-weight:700">Mulai dari awal</button></div>
@@ -120,174 +120,169 @@ window.dataSdk={async init(){return{isOk:true}},async create(p){try{await fetch(
 <div id="tc" aria-live="polite"></div>
 <script>
 const $=i=>document.getElementById(i),sp=s=>s.split('|'),LN='Lainnya: ______',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const CH=['Gerbang Profil','Jalur Keseharian','Taman Minat','Lorong Pengalaman','Sekolah Langit','Menara Keputusan','Hutan Informasi','Gerbang Pemilu','Puncak Suara'];
-const QT=['Isi buku tamu Pak Jaga','Ceritakan harimu ke tiga warga','Temukan irama Taman Minat','Dengarkan dinding lorong','Duduk di Kursi Sehari','Naik ke puncak menara','Pilah kabar di hutan','Lewati gerbang pemilu','Letakkan serpihan di altar'];
-const BD=[['🗝️','Kunci Gerbang'],['🧭','Kompas Harian'],['🎧','Headset Minat'],['🔦','Senter Lorong'],['🪁','Layang-layang Ide'],['🚩','Bendera Menara'],['🍃','Daun Hutan'],['🗳️','Stempel Pemilu'],['⛰️','Bendera Puncak']];
-const TH=[['#fbd6a5','#fdf0d0','🏫   🌳   🚲   🌳','#8fb98f'],['#bfe3f2','#f4efc9','🚐   🏪   🛵   🏘️','#a3a396'],['#b8e6b0','#f3f7c4','🌳   ⛲   🎪   🌸','#6faa6c'],['#3d5a6b','#7a9ba3','🕯️   🚪   🪑   🕸️','#4a5d63'],['#7fc4ff','#e6f5ff','☁️   🪁   ☁️   🎈','#cfe6f5'],['#9a7fd0','#f0c8d8','🗼   🌆   🦅   🗼','#6c5a8f'],['#2f6b4f','#8cc18a','🌲   🍄   🌲   🦉','#3f7a52'],['#f5c26b','#fde9b8','⛩️   🗳️   🚩   ⛩️','#c9a35a'],['#1c2a5a','#6b5aa0','⭐   💎   🌙   ⭐','#4a4a7a']];
-const LV=[[0,'Pendatang'],[150,'Pengelana'],[350,'Pencari Jejak'],[580,'Penjaga Suara'],[780,'Pahlawan Gema']];
+
+/* ===== 6 segmen, sesuai sheet "R2 Assessment Siswa" ===== */
+const CH=['Gerbang Profil','Taman Minat','Lorong Pengalaman','Kursi di Atas Awan','Hutan Informasi','Puncak Suara'];
+const QT=['Isi buku tamu Pak Jaga','Temukan irama Taman Minat','Dengarkan dinding lorong','Duduk di Kursi Sehari','Pilah kabar di hutan','Letakkan serpihan di altar'];
+const BD=[['🗝️','Kunci Gerbang'],['🎧','Headset Minat'],['🔦','Senter Lorong'],['🪁','Layang-layang Ide'],['🍃','Daun Hutan'],['⛰️','Bendera Puncak']];
+const TH=[['#fbd6a5','#fdf0d0','🏫   🌳   🚲   🌳','#8fb98f'],['#b8e6b0','#f3f7c4','🌳   ⛲   🎪   🌸','#6faa6c'],['#3d5a6b','#7a9ba3','🕯️   🚪   🪑   🕸️','#4a5d63'],['#7fc4ff','#e6f5ff','☁️   🪁   ☁️   🎈','#cfe6f5'],['#2f6b4f','#8cc18a','🌲   🍄   🌲   🦉','#3f7a52'],['#1c2a5a','#6b5aa0','⭐   💎   🌙   ⭐','#4a4a7a']];
+const LV=[[0,'Pendatang'],[110,'Pengelana'],[250,'Pencari Jejak'],[400,'Penjaga Suara'],[560,'Pahlawan Gema']];
 const HE=[['🧙','Penyihir'],['🧝','Pemanah'],['🦸','Ksatria'],['🥷','Bayangan']],OKS=['Serpihan didapat.','Mantap.','Tersimpan.','Siap.','Noted.'];
-const N={n:['',''],l:['🏮','Lintang'],pj:['💂','Pak Jaga'],ak:['🚐','Kang Angkot'],bw:['👵','Bu Warung'],kk:['🎽','Kak Ketua Klub'],dj:['🎧','Kak Remix'],kt:['👴','Kakek Bangku'],mt:['🦉','Kak Mentor'],hn:['👻','Hantu Bangku Patah'],cm:['🪞','Cermin Cerita'],kr:['🔮','Bola Resonansi'],ks:['☁️','Kepala Sekolah Awan'],sg:['🪑','Kursi Batu'],lw:['🪁','Layang-layang Waktu'],pm:['🗼','Penjaga Menara'],tp:['🐿️','Si Tupai Kabar'],rb:['🦊','Rubah Pengecek'],sl:['🎭','Dua Siluet'],pb:['🗳️','Penjaga Bilik'],gm:['💎','Gema']};
-const SC=['Pernah, wajar memang begitu','Pernah, seharusnya ada yang memperbaiki','Pernah, tapi nggak bisa diubah','Tidak, tapi wajar begitu','Tidak, seharusnya ada yang memperbaiki','Tidak, tapi nggak bisa diubah','Nggak tahu'];
+const N={n:['',''],l:['🏮','Lintang'],pj:['💂','Pak Jaga'],dj:['🎧','Kak Remix'],kt:['👴','Kakek Bangku'],mt:['🦉','Kak Mentor'],hn:['👻','Hantu Bangku Patah'],kr:['🔮','Bola Resonansi'],sg:['🪑','Kursi Batu'],lw:['🪁','Layang-layang Waktu'],tp:['🐿️','Si Tupai Kabar'],rb:['🦊','Rubah Pengecek'],sl:['🎭','Dua Siluet'],gm:['💎','Gema']};
 const NONE=['Tidak ada yang pernah kualami','Aku belum pernah kepikiran soal ini'];
-const ISS=sp('Biaya sekolah (iuran, buku, seragam) terasa memberatkan|Fasilitas rusak atau kurang (toilet, kelas, lab, wifi)|Susah paham pelajaran karena cara mengajar atau materinya|Perundungan (bullying)|Tugas dan jadwal padat sampai capek banget|Uang jajan atau ongkos nggak cukup|Orang tua khawatir soal biaya atau pekerjaan|Harga makanan dan kebutuhan naik|Harus kerja atau bantu cari uang|Jalan rusak, transportasi susah atau jauh|Sampah, banjir, atau polusi|Merasa nggak aman (tawuran, pelecehan, kriminalitas)|Susah sinyal atau kuota|Takut susah dapat kerja setelah lulus|Bingung pilih jurusan atau biaya kuliah mahal|Sering stres, cemas, atau capek terus|'+LN+'|'+NONE.join('|'));
+const NOTALK='Nggak dibahas dengan siapa-siapa',NOINFO='Tidak pernah cari tahu';
+const ISS=sp('Biaya sekolah (iuran, buku, seragam) terasa memberatkan|Fasilitas rusak atau kurang (toilet, kelas, lab, wifi)|Susah paham pelajaran karena cara mengajar atau materinya|Perundungan (bullying)|Tugas dan jadwal padat sampai capek banget|Sekolah terlalu jauh dari rumah|Uang jajan atau ongkos nggak cukup|Orang tua khawatir soal biaya atau pekerjaan|Harga makanan dan kebutuhan naik|Harus kerja atau bantu cari uang|Jalan rusak, transportasi susah atau jauh|Sampah, banjir, atau polusi|Merasa nggak aman (tawuran, pelecehan, kriminalitas)|Susah sinyal atau kuota|Takut susah dapat kerja setelah lulus|Bingung pilih jurusan atau biaya kuliah mahal|Sering stres, cemas, atau capek terus|'+LN+'|'+NONE.join('|'));
 let ans={},pos=0,xp=0,streak=0,scored={},hero=HE[0][0],seg=1,saving=false,done=false,rst=false,muted=false,tm,ac,tw,typing=false,full='';
 const sel=k=>Array.isArray(ans[k])?ans[k]:[],iss=()=>sel('keresahan_dialami').filter(v=>!NONE.includes(v)),P=()=>sel('keresahan_prioritas').length>0;
+const srcs=()=>sel('sumber_informasi').filter(v=>v!==NOINFO),sumber=()=>srcs().length>0;
+const oth=k=>k==='keresahan_prioritas'?'keresahan_dialami':k;
 const Q=[],add=(segment,key,type,text,o='',r={})=>Q.push({segment,key,type,text,options:typeof o==='string'?sp(o):o,...r});
-const sk=(k,n,t,m)=>{add(4,'skenario_'+k,'single','Skenario: '+t+' Menurutmu itu bagaimana?',SC,{w:()=>ans._scn===k});add(4,'mirip_'+k,'single','Pernah lihat skenario yang mirip '+n+' di sekitarmu?','Ya|Tidak',{w:()=>ans._scn===k})};
+
+/* ---- Segmen 1: Pembuka dan Profil Dasar ---- */
 add(1,'kelas','single','Kamu sekarang kelas berapa?','Kelas 10|Kelas 11|Kelas 12');
 add(1,'jenis_sekolah','single','Jenis sekolahmu apa?','SMA|SMK|MA|Lainnya');
+add(1,'usia','dropdown','Usiamu sekarang berapa tahun?','14|15|16|17|18|19 atau lebih');
 add(1,'tempat_tinggal','single','Tempat tinggalmu lebih mirip yang mana?','Perkotaan|Pinggiran kota|Pedesaan|Daerah terpencil atau kepulauan');
-add(1,'gender','single','Gender kamu?','Laki-laki|Perempuan',{opt:1});
+add(1,'gender','single','Gender kamu?','Laki-laki|Perempuan|Memilih tidak menjawab',{opt:1});
 add(1,'rencana_lulus','single','Setelah lulus, kamu berencana ngapain?','Kuliah|Kerja|Wirausaha|Sekolah kedinasan atau kursus|Belum tahu|'+LN);
+add(1,'perangkat','multi','Perangkat apa yang biasa kamu pakai untuk internetan?','HP sendiri|HP bergantian dengan keluarga|Laptop atau komputer|Tablet|Tidak punya perangkat');
 add(1,'sumber_internet','multi','Biasanya kamu dapat internet dari mana?','Kuota pribadi|Wifi rumah|Wifi sekolah|Wifi tempat lain (nongkrong, tetangga)|Sulit dapat sinyal atau kuota');
-add(2,'kegiatan_kemarin','multi','Kemarin, dari pulang sekolah sampai tidur, kamu ngapain aja?','Bimbel atau les|Kerja atau bantu usaha keluarga|Bantu pekerjaan rumah atau jaga adik|Ekskul atau organisasi|Main game|Scroll media sosial|Nonton|Ngerjain tugas atau belajar|Nongkrong|Istirahat atau tidur|Kegiatan ibadah|'+LN);
-add(2,'perjalanan_sekolah','single','Berapa lama perjalananmu ke sekolah (sekali jalan)?','Kurang dari 15 menit|15-30 menit|30-60 menit|Lebih dari 1 jam');
-add(2,'ekskul','multi','Ekskul atau organisasi apa yang kamu ikuti?','Olahraga|Seni atau musik|Rohis atau kegiatan keagamaan|OSIS atau MPK|Pramuka, PMR, atau Paskibra|Sains atau akademik|Tidak ikut|'+LN);
-add(3,'platform','multi','Platform apa yang paling sering kamu pakai?','TikTok|Instagram|YouTube|WhatsApp|X (Twitter)|Discord|Telegram|Facebook|Threads|Pinterest|Game online|Tidak pakai media sosial',{max:3});
-add(3,'jam_hp','single','Dalam sehari, berapa jam kamu pakai HP untuk hiburan dan media sosial?','Kurang dari 1 jam|1-3 jam|3-5 jam|5-7 jam|Lebih dari 7 jam');
-add(3,'pendapat_didengar','multi','Pendapat siapa yang paling sering kamu dengarkan?','Teman|Orang tua|Guru|Kakak atau saudara|Kreator atau influencer|Tokoh agama|Tidak ada',{max:2});
-add(3,'cara_belajar','multi','Cara apa yang paling asyik buatmu untuk belajar hal baru?','Video pendek|Game atau kuis|Diskusi kelompok|Cerita atau studi kasus|Tantangan atau proyek|Presentasi atau ceramah|Baca artikel',{max:2});
-add(4,'keresahan_dialami','multi','Dalam sebulan terakhir, hal mana yang pernah kamu alami atau lihat sendiri?',ISS,{ex:NONE,groups:[['SEKOLAH',0],['RUMAH DAN EKONOMI',5],['LINGKUNGAN',9],['MASA DEPAN DAN DIRI SENDIRI',13]]});
-add(4,'keresahan_prioritas','multi','Dari yang kamu centang, pilih yang paling sering atau paling bikin kamu terganggu.','',{max:3,w:()=>iss().length>0});
-add(4,'reaksi_keresahan','multi','Waktu hal itu terjadi, biasanya kamu ngapain?','Diam aja karena memang begitu|Cerita ke teman|Cerita ke orang tua atau guru|Unggah di media sosial|Cari solusi sendiri|'+LN,{w:P});
-add(4,'tanggung_jawab','multi','Menurutmu siapa yang seharusnya bertanggung jawab memperbaiki hal yang paling bikin kamu terganggu tadi?','Aku sendiri|Keluarga|Sekolah|Pemerintah daerah|Pemerintah pusat|Masyarakat sekitar|Nggak tahu');
-sk('rani','Rani','Rani berangkat sekolah 1,5 jam tiap hari karena sekolah terdekat dari rumahnya penuh, sehingga dia masuk ke sekolah yang jauh dari rumah.');
-sk('dimas','Dimas','Di sekolah Dimas, toilet rusak sudah setahun dan belum diperbaiki.');
-sk('sinta','Sinta','Sinta nilainya bagus dan ingin kuliah, tapi biayanya terlalu mahal, jadi ia memilih kerja dulu.');
-[['suara_didengar','Aku merasa suaraku didengar di sekolah.'],['khawatir_masa_depan','Aku sering khawatir soal masa depanku.'],['bisa_lebih_baik','Banyak hal di sekitarku yang seharusnya bisa lebih baik.']].forEach(a=>add(4,a[0],'scale',a[1],'',{g:'a'}));
-add(5,'andai_kepsek','single','Kalau kamu jadi kepala sekolah sehari, satu hal pertama yang kamu ubah apa?','Memperbaiki fasilitas sekolah|Biaya sekolah lebih murah atau gratis|Cara mengajar lebih menyenangkan|Menambah ekskul dan kegiatan|Aturan lebih adil|Menghentikan perundungan|Internet lebih lancar|Kantin lebih sehat dan murah|'+LN);
-add(5,'andai_presiden','single','Kalau kamu jadi presiden sehari dan hanya boleh pakai uang negara untuk satu hal, kamu pilih apa?','Sekolah murah atau gratis|Lapangan kerja|Kesehatan|Transportasi|Internet dan sinyal|Lingkungan|Keamanan|'+LN);
-add(5,'indonesia_10tahun','text','Bayangkan 10 tahun lagi. Indonesia seperti apa yang kamu mau?','',{opt:1});
-[['perhatian_pemerintah','Pemerintah sudah cukup memperhatikan kebutuhan anak muda.'],['percaya_pemerintah','Aku percaya pemerintah bekerja untuk rakyat.'],['efikasi_politik','Orang seperti aku bisa memengaruhi keputusan pemerintah.']].forEach(a=>add(6,a[0],'scale',a[1],'',{g:'b'}));
-add(6,'keresahan_kebijakan','single','Hal yang paling bikin kamu terganggu tadi, menurutmu apakah itu berkaitan dengan keputusan pemerintah?','Ya, jelas|Mungkin|Tidak|Nggak tahu',{w:P});
-add(6,'perasaan_politik','single','Kalau dengar kata "politik" atau "pemerintah", perasaanmu paling mirip yang mana?','Penasaran|Biasa aja|Bosan|Kesal|Nggak percaya|Takut salah ngomong|Nggak pernah mikirin');
-add(6,'pesan_pemerintah','text','Kalau pemerintah bisa dengar satu pesan dari kamu, apa pesanmu?','',{opt:1});
-add(7,'frekuensi_diskusi','single','Seberapa sering kamu ngobrol soal isu sosial, berita, atau kebijakan?','Sering|Kadang|Jarang|Hampir tidak pernah');
-add(7,'sumber_informasi','multi','Dari mana kamu paling sering dapat informasi tentang berita atau isu negara?','TikTok|Instagram|YouTube|X (Twitter)|Grup chat|TV|Situs berita|Guru atau pelajaran|Orang tua|Teman|Tidak pernah cari tahu',{max:3});
-add(7,'kepercayaan_sumber','source-scale','Dari sumber yang kamu pilih, seberapa kamu percaya informasinya?','',{help:'1 = Sangat tidak percaya, 5 = Sangat percaya.',w:()=>sel('sumber_informasi').length>0});
-add(7,'reaksi_berita','single','Saat lihat berita atau video yang bikin kaget atau marah, biasanya kamu gimana?','Langsung bagikan|Cek dulu dari sumber lain|Tanya orang yang lebih tahu|Diamkan aja|Tergantung isinya');
-[['tahu_cek_hoaks','Aku tahu cara mengecek apakah sebuah berita benar atau hoaks.'],['polarisasi_medsos','Aku merasa banyak orang di media sosial gampang terbawa emosi kalau bahas politik atau pemerintah.']].forEach(a=>add(7,a[0],'scale',a[1],'',{g:'c'}));
-add(7,'mirip_andi_bima','single','Skenario: Dua teman sekelas, Andi dan Bima, berdebat soal berita yang beredar di grup chat. Awalnya santai, lama-lama saling ejek, lalu sampai nggak mau ngomong lagi. Pernah lihat atau ngalamin yang mirip?','Sering|Pernah|Jarang|Belum pernah');
-add(7,'penyebab_konflik','multi','Menurutmu, kenapa hal seperti skenario Andi dan Bima itu bisa terjadi?','Beda pendapat dianggap serangan|Sama-sama merasa paling benar|Ikut-ikutan temannya|Info yang beredar salah|Emosi|'+LN,{max:2});
-add(8,'pilih_presiden','single','Presiden dan wakil presiden Indonesia dipilih oleh siapa?','Rakyat secara langsung|DPR|Presiden sebelumnya|Partai politik|Nggak tahu');
-add(8,'pilih_legislatif','single','Siapa yang punya hak memilih dalam pemilu?','WNI yang sudah berusia minimal 17 tahun atau sudah/pernah menikah|Semua WNI tanpa batas usia|Hanya yang punya KTP elektronik dan bekerja|Nggak tahu');
-add(8,'suara_rahasia','single','Menurutmu, apakah pilihan seseorang di bilik suara dirahasiakan?','Ya, tidak ada yang tahu pilihanku|Tidak, bisa diketahui|Nggak tahu');
-add(8,'niat_mencoblos','single','Kalau nanti sudah berhak memilih, kamu berencana mencoblos?','Pasti mencoblos|Mungkin mencoblos|Belum tahu|Mungkin tidak|Pasti tidak');
-add(8,'alasan_ragu','multi','Alasanmu ragu atau tidak mencoblos apa?','Merasa suaraku nggak ada pengaruhnya|Semua kandidat sama aja|Nggak ngerti soal politik|Males atau repot|Nggak percaya hasilnya|Nggak tertarik|'+LN,{max:2,w:()=>['Belum tahu','Mungkin tidak','Pasti tidak'].includes(ans.niat_mencoblos)});
-add(8,'alasan_mencoblos','multi','Alasanmu pasti atau mungkin mencoblos apa?','Itu hak dan tanggung jawabku|Ingin Indonesia lebih baik|Diajak orang tua atau keluarga|Ikut teman|'+LN,{max:2,w:()=>['Pasti mencoblos','Mungkin mencoblos'].includes(ans.niat_mencoblos)});
-add(8,'kriteria_presiden','multi','Menurutmu, orang seperti apa yang pantas jadi presiden?','Jujur|Pintar|Berpengalaman|Merakyat|Tegas|Punya program yang jelas|Dekat dengan anak muda|Terkenal atau banyak pendukungnya|'+LN,{max:3});
-[['memilih_tanpa_tahu','Memilih tanpa tahu apa-apa tentang calonnya itu masalah.'],['cukup_tahu_menilai','Aku merasa cukup tahu cara menilai calon pemimpin yang baik.']].forEach(a=>add(8,a[0],'scale',a[1],'',{g:'d'}));
-add(8,'butuh_untuk_siap','multi','Apa yang paling kamu butuhkan supaya merasa siap memilih nanti?','Penjelasan yang mudah dipahami|Info yang netral dan bisa dipercaya|Diskusi dengan teman sebaya|Contoh nyata dampak kebijakan|Nggak merasa butuh',{max:2});
-add(9,'hal_lain','text','Ada hal lain yang mau kamu sampaikan?','',{opt:1,help:'Boleh diisi bebas atau dikosongkan.'});
-add(9,'bersedia_fgd','single','Kamu bersedia ikut diskusi kelompok kecil bersama teman-temanmu?','Bersedia|Mungkin|Tidak',{opt:1});
+add(1,'kondisi_ekonomi','single','Menurutmu, kondisi ekonomi keluargamu sekarang bagaimana?','Lebih dari cukup|Cukup|Pas-pasan|Kurang|Tidak ingin menjawab',{opt:1});
+
+/* ---- Segmen 2: Hobi, Media, dan Panutan ---- */
+add(2,'hobi','multi','Hal apa yang kamu suka lakukan di waktu senggang?','Musik|Game|Olahraga|Menggambar atau desain|Menulis|Nonton film, drama, atau anime|Memasak|Otomotif|Foto atau video|Teknologi atau coding|Membaca|Ngumpul sama teman|'+LN,{max:5});
+add(2,'platform','multi','Platform apa yang paling sering kamu pakai?','TikTok|Instagram|YouTube|WhatsApp|X (Twitter)|Discord|Telegram|Facebook|Threads|Pinterest|Game online|Tidak pakai media sosial',{max:3});
+add(2,'jam_hp','single','Dalam sehari, berapa jam kamu pakai HP untuk hiburan dan media sosial?','Kurang dari 1 jam|1-3 jam|3-5 jam|5-7 jam|Lebih dari 7 jam');
+add(2,'konten_ditonton','multi','Konten apa yang paling sering kamu tonton?','Komedi atau hiburan|Musik|Game|Tips belajar|Berita atau isu sosial|Olahraga|Gaya hidup atau fashion|Horor atau misteri|Sains atau edukasi|Religi|Podcast|'+LN,{max:3});
+add(2,'pendapat_didengar','multi','Pendapat siapa yang paling sering kamu dengarkan?','Teman|Orang tua|Guru|Kakak atau saudara|Kreator atau influencer|Tokoh agama|Tidak ada',{max:2});
+add(2,'orang_dikagumi','text','Sebutkan satu orang yang kamu kagumi (selain tokoh politik) dan kenapa.','',{opt:1,help:'Boleh siapa saja: kenalan, kreator, atlet, guru, dan lainnya. Satu kalimat cukup.'});
+add(2,'cara_belajar','multi','Cara apa yang paling asyik buatmu untuk belajar hal baru?','Video pendek|Game atau kuis|Diskusi kelompok|Cerita atau studi kasus|Tantangan atau proyek|Presentasi atau ceramah|Baca artikel',{max:2});
+
+/* ---- Segmen 3: Pengalaman dan Keresahan ---- */
+add(3,'keresahan_dialami','multi','Dalam sebulan terakhir, hal mana yang pernah kamu alami atau lihat sendiri?',ISS,{ex:NONE,groups:[['SEKOLAH',0],['RUMAH DAN EKONOMI',6],['LINGKUNGAN',10],['MASA DEPAN DAN DIRI SENDIRI',14]]});
+add(3,'keresahan_prioritas','multi','Dari yang kamu centang, pilih yang paling sering atau paling bikin kamu terganggu.','',{opt:1,max:3,w:()=>iss().length>0});
+add(3,'frekuensi_keresahan','single','Untuk yang paling bikin terganggu, seberapa sering kamu mengalaminya?','Hampir tiap hari|Seminggu sekali|Sebulan sekali|Jarang',{w:P});
+add(3,'keresahan_kebijakan','single','Perihal yang paling bikin kamu terganggu di pertanyaan segmen sebelumnya, menurutmu apakah itu berkaitan dengan keputusan pemerintah?','Ya, jelas|Mungkin|Tidak|Nggak tahu',{w:P});
+add(3,'reaksi_keresahan','multi','Waktu hal itu terjadi, biasanya kamu ngapain?','Diam aja karena memang begitu|Cerita ke teman|Cerita ke orang tua atau guru|Unggah di media sosial|Cari solusi sendiri|'+LN,{w:P});
+add(3,'tanggung_jawab','multi','Menurutmu siapa yang seharusnya bertanggung jawab memperbaiki hal yang paling bikin kamu terganggu tadi?','Aku sendiri|Keluarga|Sekolah|Pemerintah daerah|Pemerintah pusat|Masyarakat sekitar|Nggak tahu');
+[['suara_didengar','Aku merasa suaraku didengar di sekolah.'],['khawatir_masa_depan','Aku sering khawatir soal masa depanku.'],['bisa_lebih_baik','Banyak hal di sekitarku yang seharusnya bisa lebih baik.']].forEach(a=>add(3,a[0],'scale',a[1],'',{g:'a'}));
+
+/* ---- Segmen 4: "Andai Aku Jadi..." ---- */
+add(4,'andai_presiden','single','Kalau kamu jadi presiden sehari dan hanya boleh pakai uang negara untuk satu hal, kamu pilih apa?','Sekolah murah atau gratis|Lapangan kerja|Kesehatan|Transportasi|Internet dan sinyal|Lingkungan|Keamanan|'+LN);
+add(4,'alasan_presiden','text','Kenapa itu yang kamu pilih?','',{opt:1});
+add(4,'indonesia_10tahun','text','Bayangkan 10 tahun lagi. Indonesia seperti apa yang kamu mau?','',{opt:1});
+
+/* ---- Segmen 5: Kebiasaan Berdiskusi dan Sumber Informasi ---- */
+add(5,'bahas_dengan_siapa','multi','Kalau ada hal yang bikin kamu penasaran atau kesal tentang kejadian di sekitar atau berita, biasanya kamu bahas dengan siapa?','Teman|Keluarga|Guru|Orang di media sosial|'+NOTALK+'|'+LN,{ex:[NOTALK]});
+add(5,'frekuensi_diskusi','single','Seberapa sering kamu ngobrol soal isu sosial, berita, atau kebijakan?','Sering|Kadang|Jarang|Hampir tidak pernah');
+add(5,'sikap_beda_pendapat','single','Kalau temanmu punya pendapat yang beda dari kamu, biasanya kamu gimana?','Ikut diam|Ngobrol santai dan dengar alasannya|Berdebat sampai menang|Jadi menjauh atau malas ngobrol lagi|Tergantung orangnya');
+add(5,'sumber_informasi','multi','Dari mana kamu paling sering dapat informasi tentang berita atau isu negara?','TikTok|Instagram|YouTube|X (Twitter)|Grup chat|TV|Situs berita|Guru atau pelajaran|Orang tua|Teman|'+NOINFO,{max:3,ex:[NOINFO]});
+add(5,'kepercayaan_sumber','source-scale','Dari sumber yang kamu pilih, seberapa kamu percaya informasinya?','',{help:'1 = Sangat tidak percaya, 5 = Sangat percaya.',w:sumber});
+add(5,'reaksi_berita','single','Saat lihat berita atau video yang bikin kaget atau marah, biasanya kamu gimana?','Langsung bagikan|Cek dulu dari sumber lain|Tanya orang yang lebih tahu|Diamkan aja|Tergantung isinya');
+[['tahu_cek_hoaks','Aku tahu cara mengecek apakah sebuah berita benar atau hoaks.'],['pernah_percaya_salah','Aku pernah percaya info yang ternyata salah.'],['polarisasi_medsos','Aku merasa banyak orang di media sosial gampang terbawa emosi kalau bahas politik atau pemerintah.']].forEach(a=>add(5,a[0],'scale',a[1],'',{g:'c'}));
+add(5,'perasaan_debat_medsos','text','Kalau kamu lihat perdebatan panas di media sosial, biasanya perasaanmu apa?','',{opt:1});
+
+/* ---- Segmen 6: Penutup ---- */
+add(6,'hal_lain','text','Ada hal lain yang mau kamu sampaikan?','',{opt:1,help:'Boleh diisi bebas atau dikosongkan. Kalau pada soal sebelumnya ada yang membuat bingung juga boleh disampaikan di sini aja.'});
+add(6,'bersedia_fgd','single','Kamu bersedia ikut diskusi kelompok kecil bersama teman-temanmu?','Bersedia|Mungkin|Tidak',{opt:1});
+add(6,'feedback_kuesioner','multi','Gimana rasanya mengisi kuesioner ini?','Mudah dipahami|Ada yang bikin bingung|Terlalu panjang|Seru atau menarik',{opt:1});
+
 /* Kolom spreadsheet tetap sama seperti versi lama; soal yang dibuang dikirim kosong. */
 const KEYS='kelas jenis_sekolah usia tempat_tinggal gender rencana_lulus perangkat sumber_internet kondisi_ekonomi kegiatan_kemarin perjalanan_sekolah transportasi waktu_luang jam_tidur ekskul hal_ditunggu hobi platform jam_hp konten_ditonton pendapat_didengar orang_dikagumi cara_belajar keresahan_dialami keresahan_prioritas frekuensi_keresahan cerita_kejadian reaksi_keresahan tanggung_jawab skenario_rani mirip_rani skenario_dimas mirip_dimas skenario_sinta mirip_sinta suara_didengar khawatir_masa_depan bisa_lebih_baik sudah_begitu andai_kepsek alasan_kepsek andai_presiden alasan_presiden indonesia_10tahun perhatian_pemerintah keputusan_berpengaruh percaya_pemerintah peduli_pemerintah efikasi_politik keresahan_kebijakan tugas_pemerintah perasaan_politik pesan_pemerintah bahas_dengan_siapa frekuensi_diskusi sikap_beda_pendapat sumber_informasi kepercayaan_sumber reaksi_berita tahu_cek_hoaks pernah_percaya_salah polarisasi_medsos mirip_andi_bima penyebab_konflik yang_rugi perasaan_debat_medsos pilih_presiden pilih_legislatif pemilu_berapa_tahun beda_pilpres_pileg suara_rahasia niat_mencoblos alasan_ragu alasan_mencoblos kriteria_presiden presiden_berpengaruh memilih_tanpa_tahu cukup_tahu_menilai butuh_untuk_siap hal_lain bersedia_fgd feedback_kuesioner pertanyaan_bingung'.split(' ');
 const NUM=new Set('suara_didengar khawatir_masa_depan bisa_lebih_baik sudah_begitu perhatian_pemerintah keputusan_berpengaruh percaya_pemerintah peduli_pemerintah efikasi_politik tahu_cek_hoaks pernah_percaya_salah polarisasi_medsos presiden_berpengaruh memilih_tanpa_tahu cukup_tahu_menilai'.split(' '));
+
+/* ===== Alur cerita ===== */
 const s=(w,t,c)=>['s',w,t,c],q=k=>['q',k],W=['w'];
-const sumber=()=>sel('sumber_informasi').length>0;
 const S=[
 ['c',1],
 s('n','Pagi hampir habis dan kamu masih berdiri di depan gerbang sekolah yang catnya mengelupas. Anehnya, jalan di depanmu nggak berakhir di jalan raya. Jalannya terus naik ke arah bukit yang belum pernah kamu lihat.'),
 s('l','Psst. Kamu bisa lihat aku, kan? Syukurlah. Namaku Lintang, lentera paling nggak penting di Kota Aksara.'),
+s('l','Halo! Ini bukan ujian dan tidak ada nilainya. Jawab sesuai yang kamu alami aja.'),
 s('l','Di puncak bukit ada Kristal Gema. Dulu dia nyimpen suara semua anak sekolah sini. Sekarang redup, soalnya makin sedikit yang ngomong jujur.'),
 s('l','Aku butuh orang buat ngumpulin Serpihan Suara. Bukan jawaban yang dibagus-baguskan, cukup yang beneran. Mau jalan bareng?'),
 s('n','Pintu pos jaga berderit. Seorang bapak berseragam keluar sambil memeluk buku tamu tebal yang sampulnya sudah kusam.'),
-q('kelas'),q('jenis_sekolah'),q('tempat_tinggal'),
-s('pj','Dua lagi, terus kamu boleh lewat. Janji. Yang nggak mau dijawab boleh dilewatin.'),
+q('kelas'),q('jenis_sekolah'),q('usia'),q('tempat_tinggal'),
+s('pj','Beberapa lagi, terus kamu boleh lewat. Janji. Kalau ada pertanyaan yang boleh dikosongkan, bakal ada tulisannya.'),
 q('gender'),q('rencana_lulus'),
-s('pj','Terakhir. Gimana caramu biasanya nyambung ke dunia luar?'),
-q('sumber_internet'),
+s('pj','Sekarang soal gimana caramu biasanya nyambung ke dunia luar.'),
+q('perangkat'),q('sumber_internet'),
+s('pj','Satu lagi, dan ini boleh dilewatin kalau kamu nggak nyaman.'),
+q('kondisi_ekonomi'),
 s('pj','Beres. Gerbangnya kubuka. Hati-hati ya, jalan di luar sana berisik.'),
 ['c',2],W,
-s('n','Di luar gerbang, kota baru bangun. Klakson, mesin angkot, dan penjual bubur yang teriak dari kejauhan, semuanya tumpang tindih jadi satu suara besar.'),
-s('ak','Woy, jangan jalan di tengah! Naik aja, sekalian ngobrol. Rame kalau ada penumpang.'),
-q('perjalanan_sekolah'),
-s('n','Angkot menurunkanmu di depan warung kecil. Dari dalam, bau gorengan dan teh manis langsung narik tanganmu.'),
-s('bw','Duduk, Nak. Orang yang jalan jauh itu biasanya lupa ngitung harinya sendiri. Coba ingat-ingat kemarin.'),
-q('kegiatan_kemarin'),
-s('bw','Nih, bawa bekal. Di lapangan belakang ada anak-anak lagi latihan. Mereka suka nanya-nanya.'),W,
-s('kk','Hei, pendatang! Klub kami lagi nyatet siapa aja yang ikut kegiatan.'),
-q('ekskul'),
-['c',3],W,
 s('n','Jalan berbelok ke taman. Ada yang rebahan di rumput pakai headset, ada yang rekam video sampai diulang tiga kali. Dari speaker kecil terdengar lagu yang entah kenapa familiar.'),
 s('dj','Yo! Lagi nyari playlist apa nyari diri sendiri? Dua-duanya bisa di sini.'),
+q('hobi'),
+s('dj','Terus, platform mana yang paling sering kamu buka?'),
 q('platform'),
-s('dj','Terus, sehari kamu habisin berapa jam di layar? Santai, ini bukan sidang.'),
+s('dj','Dan sehari kamu habisin berapa jam di layar? Santai, ini bukan sidang.'),
 q('jam_hp'),
+s('dj','Di layar itu, biasanya kamu nonton apa?'),
+q('konten_ditonton'),
 s('n','Di bangku taman, seorang kakek duduk sendirian. Kelihatannya udah lama nunggu orang buat diajak ngobrol.'),
-s('kt','Banyak yang lewat sini sambil pencet-pencet HP. Tapi kalau lagi bingung, kamu biasanya nanya siapa?'),
+s('kt','Banyak yang lewat sini sambil pencet-pencet HP. Tapi kalau lagi bingung, kamu biasanya dengerin siapa?'),
 q('pendapat_didengar'),
+s('kt','Kalau ada satu orang yang bikin kamu kagum, siapa? Boleh siapa aja, asal bukan tokoh politik.'),
+q('orang_dikagumi'),
 s('kt','Hm. Kalau mau lanjut, temui burung hantu di pohon besar. Dia pintar, tapi cerewet.'),
 s('mt','Hoo. Belajar itu kayak jalan: ada yang cepat kalau lari, ada yang lambat tapi ingat. Kamu yang mana?'),
 q('cara_belajar'),
-['c',4],W,
+['c',3],W,
 s('n','Taman memudar di belakangmu. Lorongnya sempit dan lampunya redup. Dindingnya penuh bekas hari-hari yang pernah lewat: coretan, tempelan, bangku patah.'),
-s('l','Hati-hati, di sini sunyi. Tapi banyak cerita nyangkut di dinding. Kamu nggak harus nunjuk satu pun kalau nggak mau.'),
+s('l','Hati-hati, di sini sunyi. Tapi banyak cerita nyangkut di dinding. Ingat lagi ya, ini bukan ujian dan tidak ada nilainya. Jawab sesuai yang kamu alami aja.'),
 s('n','Dari balik bangku yang patah, muncul bayangan putih mungil yang kelihatan lebih canggung daripada seram.'),
 s('hn','Jangan takut, aku hantu bangku patah di pojok kelas. Aku cuma lihat banyak hal. Kalau kamu, sebulan terakhir ini lihat atau ngalamin apa?'),
 q('keresahan_dialami'),
 s('hn','Dari semua yang kamu pilih tadi, mana yang paling ganggu?',()=>iss().length>0),
-q('keresahan_prioritas'),q('reaksi_keresahan'),
+q('keresahan_prioritas'),
+s('hn','Soal yang paling ganggu itu, aku penasaran sedikit lagi.',P),
+q('frekuensi_keresahan'),q('keresahan_kebijakan'),q('reaksi_keresahan'),
 s('hn','Satu lagi, terus kamu boleh keluar dari lorong ini.'),
 q('tanggung_jawab'),
-s('n','Di ujung lorong ada cermin besar. Permukaannya beriak, lalu menampilkan adegan seperti film pendek.'),
-q('skenario_rani'),q('mirip_rani'),q('skenario_dimas'),q('mirip_dimas'),q('skenario_sinta'),q('mirip_sinta'),
-s('n','Cermin padam. Di depanmu melayang bola kaca kecil yang bergetar, seperti menunggu disentuh.'),
+s('n','Di ujung lorong, melayang bola kaca kecil yang bergetar, seperti menunggu disentuh.'),
 q('suara_didengar'),
-['c',5],W,
+['c',4],W,
 s('n','Lorong membuka ke halaman luas di atas awan. Angin menerbangkan kertas-kertas kosong ke langit, dan entah kenapa semuanya kelihatan masih bisa diisi.'),
-s('ks','Selamat datang di sekolah paling tinggi. Hari ini aku cuti, jadi kamu yang jaga. Satu hari aja.'),
-q('andai_kepsek'),
 s('n','Di tengah halaman ada kursi besar dari batu putih. Papan kecil di sampingnya bertuliskan: “Kursi ini bukan milik siapa-siapa. Duduklah satu hari.”'),
 s('sg','Ada satu aturan: uang negara cuma bisa dipakai untuk satu hal. Pilih dengan hati-hati.'),
 q('andai_presiden'),
+s('sg','Menarik. Boleh cerita sedikit alasannya?'),
+q('alasan_presiden'),
 s('n','Sebuah layang-layang bening turun dari langit dan berhenti tepat di depan wajahmu.'),
 s('lw','Aku bisa terbang ke sepuluh tahun lagi dan pulang bawa kabar. Tapi kamu yang nentuin kabarnya.'),
 q('indonesia_10tahun'),
-['c',6],W,
-s('n','Tangga batu naik berkelok ke menara. Makin tinggi, makin kelihatan bahwa jalan, sekolah, dan rumah ternyata nyambung, kayak kabel kusut yang tetap satu rangkaian.'),
-s('pm','Dari atas sini aku lihat semuanya. Keputusan besar bisa nyentuh hal-hal kecil. Tapi aku cuma mau tahu pendapatmu.'),
-q('perhatian_pemerintah'),
-s('pm','Satu hal lagi yang pengin kutanyain.',P),
-q('keresahan_kebijakan'),
-s('pm','Jujur aja. Banyak yang naik ke sini bilang rasanya campur aduk.'),
-q('perasaan_politik'),
-s('pm','Ada tabung kecil di pojok. Kalau pemerintah bisa dengar satu pesan darimu, taruh di situ. Boleh kosong.'),
-q('pesan_pemerintah'),
-['c',7],W,
-s('n','Menara mengecil di belakangmu. Hutannya penuh papan penunjuk yang arahnya beda-beda, dan dari semak ada yang berbisik, “Eh, lo udah lihat ini belum?”'),
-s('tp','Kabar baru! Kabar baru! Eh, kamu duluan deh.'),
-q('frekuensi_diskusi'),
+['c',5],W,
+s('n','Hutannya penuh papan penunjuk yang arahnya beda-beda, dan dari semak ada yang berbisik, “Eh, lo udah lihat ini belum?”'),
+s('tp','Kabar baru! Kabar baru! Eh, kamu duluan deh. Bagian ini tentang gimana kamu ngobrol dan cari informasi.'),
+s('tp','Tidak ada jawaban benar atau salah, kok.'),
+q('bahas_dengan_siapa'),q('frekuensi_diskusi'),
+s('n','Di ujung jalan setapak, dua siluet berseragam berdiri berhadapan. Kelihatannya mereka lagi nggak sepakat soal sesuatu.'),
+q('sikap_beda_pendapat'),
 s('tp','Kabar itu datangnya dari mana-mana. Kamu dapat dari mana aja?'),
 q('sumber_informasi'),
 s('tp','Tiap sumber ada isinya. Kamu percaya yang mana, dan seberapa?',sumber),
 q('kepercayaan_sumber'),
 s('n','Tiba-tiba ada suara ribut di semak. Layar-layar kecil berkedip, dan ada video yang kelihatannya bikin geger.'),
 q('reaksi_berita'),
-s('rb','Aku rubah yang kerjaannya ngecek. Dua kalimat ini, pas atau nggak pas buat kamu?'),
+s('rb','Aku rubah yang kerjaannya ngecek. Tiga kalimat ini, pas atau nggak pas buat kamu?'),
 q('tahu_cek_hoaks'),
-s('n','Di ujung jalan setapak, dua siluet berseragam berdiri berhadapan. Suara mereka makin naik.'),
-q('mirip_andi_bima'),q('penyebab_konflik'),
-['c',8],W,
-s('n','Pohon makin jarang dan cahaya makin terang. Gerbang kayu berdiri sendirian di ujung jalan, dan di baliknya ada antrean orang yang lagi menimbang pilihan.'),
-s('pb','Tenang, ini bukan ujian. Kalau nggak tahu, bilang aja “Nggak tahu”. Itu jawaban yang berguna buat kristal.'),
-q('pilih_presiden'),q('pilih_legislatif'),q('suara_rahasia'),
-s('pb','Sekarang soal kamu sendiri nanti.'),
-q('niat_mencoblos'),q('alasan_ragu'),q('alasan_mencoblos'),q('kriteria_presiden'),
-s('pb','Dua kalimat terakhir. Pas atau nggak pas?'),
-q('memilih_tanpa_tahu'),q('butuh_untuk_siap'),
-['c',9],W,
-s('n','Gerbang terakhir tertutup pelan. Jalannya menanjak dan kakimu mulai pegal, tapi dari atas sana kota nyalain lampunya satu per satu.'),
+s('n','Dari kejauhan terdengar keramaian: orang-orang berdebat panas lewat layar.'),
+q('perasaan_debat_medsos'),
+['c',6],W,
+s('n','Pohon makin jarang dan cahaya makin terang. Jalannya menanjak dan kakimu mulai pegal, tapi dari atas sana kota nyalain lampunya satu per satu.'),
 s('n','Di puncak, Kristal Gema melayang di atas altar batu. Cahayanya masih redup, tapi serpihan di tasmu mulai bergetar.'),
 s('gm','Aku dengar semuanya. Perjalananmu, jawabanmu, bahkan yang kamu lewati.'),
 q('hal_lain'),q('bersedia_fgd'),
-s('gm','Makasih. Taruh serpihan terakhir di altar.'),
+s('gm','Satu pertanyaan terakhir, soal perjalanan ini.'),
+q('feedback_kuesioner'),
+s('gm','Terima kasih sudah mengisi! Jawabanmu membantu kami memahami anak SMA sekarang. Taruh serpihan terakhir di altar.'),
 ['f']];
-const KEY='misi-suara-v3',DONE='misi-suara-v3-done',PEND='misi-suara-v3-pending';
+
+const KEY='misi-suara-v4',DONE='misi-suara-v4-done',PEND='misi-suara-v4-pending';
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const save=()=>ls.set(KEY,{ans,pos,xp,streak,scored,hero,seg});
 const vis=x=>!x.w||x.w(),Qk=Object.fromEntries(Q.map(x=>[x.key,x]));
-[['pj','kelas jenis_sekolah tempat_tinggal gender rencana_lulus sumber_internet'],['ak','perjalanan_sekolah'],['bw','kegiatan_kemarin'],['kk','ekskul'],['dj','platform jam_hp'],['kt','pendapat_didengar'],['mt','cara_belajar'],['hn','keresahan_dialami keresahan_prioritas reaksi_keresahan tanggung_jawab'],['cm','skenario_rani mirip_rani skenario_dimas mirip_dimas skenario_sinta mirip_sinta'],['kr','suara_didengar'],['ks','andai_kepsek'],['sg','andai_presiden'],['lw','indonesia_10tahun'],['pm','perhatian_pemerintah keresahan_kebijakan perasaan_politik pesan_pemerintah'],['tp','frekuensi_diskusi sumber_informasi kepercayaan_sumber reaksi_berita'],['rb','tahu_cek_hoaks'],['sl','mirip_andi_bima penyebab_konflik'],['pb','pilih_presiden pilih_legislatif suara_rahasia niat_mencoblos alasan_ragu alasan_mencoblos kriteria_presiden memilih_tanpa_tahu butuh_untuk_siap'],['gm','hal_lain bersedia_fgd']].forEach(a=>a[1].split(' ').forEach(k=>Qk[k].n=a[0]));
+[['pj','kelas jenis_sekolah usia tempat_tinggal gender rencana_lulus perangkat sumber_internet kondisi_ekonomi'],['dj','hobi platform jam_hp konten_ditonton'],['kt','pendapat_didengar orang_dikagumi'],['mt','cara_belajar'],['hn','keresahan_dialami keresahan_prioritas frekuensi_keresahan keresahan_kebijakan reaksi_keresahan tanggung_jawab'],['kr','suara_didengar'],['sg','andai_presiden alasan_presiden'],['lw','indonesia_10tahun'],['tp','bahas_dengan_siapa frekuensi_diskusi sumber_informasi kepercayaan_sumber reaksi_berita'],['sl','sikap_beda_pendapat'],['rb','tahu_cek_hoaks perasaan_debat_medsos'],['gm','hal_lain bersedia_fgd feedback_kuesioner']].forEach(a=>a[1].split(' ').forEach(k=>Qk[k].n=a[0]));
 const grp=x=>x.g?Q.filter(y=>y.g===x.g):[x],firsts=()=>Q.filter(x=>vis(x)&&(!x.g||Q.find(y=>y.g===x.g)===x));
 const show=id=>['start','game','fin','ok'].forEach(v=>$(v).hidden=v!==id);
 const lvl=()=>{let i=0;LV.forEach((l,j)=>{if(xp>=l[0])i=j});return i};
@@ -309,10 +304,10 @@ const err=m=>{$('er').textContent=m;$('er').hidden=false},noErr=()=>{$('er').hid
 const has=x=>{const v=ans[x.key];return x.type==='multi'?sel(x.key).length>0:x.type==='source-scale'?!!v&&Object.keys(v).length>0:v!==undefined&&v!==null&&String(v).trim()!==''};
 function chk(x){
  const v=ans[x.key];
- if(x.type==='source-scale'){if(sel('sumber_informasi').some(k=>!Number((v||{})[k])))return'Isi skala untuk setiap sumber yang kamu pilih.'}
- else if(!x.opt&&!has(x))return x.type==='multi'?'Pilih minimal satu jawaban untuk melanjutkan.':x.type==='text'?'Isi jawaban singkat untuk melanjutkan.':x.type==='scale'?'Isi semua pernyataan dulu ya.':'Pilih satu jawaban untuk melanjutkan.';
+ if(x.type==='source-scale'){if(srcs().some(k=>!Number((v||{})[k])))return'Isi skala untuk setiap sumber yang kamu pilih.'}
+ else if(!x.opt&&!has(x))return x.type==='multi'?'Pilih minimal satu jawaban untuk melanjutkan.':x.type==='text'?'Isi jawaban singkat untuk melanjutkan.':x.type==='scale'?'Isi semua pernyataan dulu ya.':x.type==='dropdown'?'Pilih salah satu dari daftar untuk melanjutkan.':'Pilih satu jawaban untuk melanjutkan.';
  if(x.max&&sel(x.key).length>x.max)return'Pilih maksimal '+x.max+' jawaban.';
- if((x.type==='multi'?sel(x.key).includes(LN):v===LN)&&!String(ans[x.key+'_other']||'').trim())return'Tuliskan jawaban lainnya terlebih dahulu.';
+ if((x.type==='multi'?sel(x.key).includes(LN):v===LN)&&!String(ans[oth(x.key)+'_other']||'').trim())return'Tuliskan jawaban lainnya terlebih dahulu.';
  return'';
 }
 const valid=x=>{const m=chk(x);if(m){err(m);return false}return true};
@@ -332,8 +327,7 @@ function pick(x,v){
   ans[x.key]=a;
  }else ans[x.key]=v;
  if(x.key==='keresahan_dialami')ans.keresahan_prioritas=sel('keresahan_prioritas').filter(y=>iss().includes(y));
- if(x.key==='sumber_informasi'){const o=ans.kepercayaan_sumber||{};ans.kepercayaan_sumber=Object.fromEntries(sel('sumber_informasi').filter(k=>o[k]).map(k=>[k,o[k]]))}
- if(x.key==='niat_mencoblos'){delete ans.alasan_ragu;delete ans.alasan_mencoblos}
+ if(x.key==='sumber_informasi'){const o=ans.kepercayaan_sumber||{};ans.kepercayaan_sumber=Object.fromEntries(srcs().filter(k=>o[k]).map(k=>[k,o[k]]))}
  noErr();sfx('pick');save();paint(x);
  if(x.type==='single'&&v!==LN){clearTimeout(tm);tm=setTimeout(nextQ,420)}
 }
@@ -341,32 +335,38 @@ function paint(x){
  const on=b=>x.type==='multi'?sel(x.key).includes(b.dataset.v):ans[x.key]===b.dataset.v;
  document.querySelectorAll('#opts .ch[data-v]').forEach(b=>{const c=on(b);b.classList.toggle('on',c);b.setAttribute('aria-pressed',c)});
  const o=x.type==='multi'?sel(x.key).includes(LN):ans[x.key]===LN;
- $('ex').hidden=!o;$('oa').value=ans[x.key+'_other']||'';$('nx').textContent=x.type==='single'&&!o?'Lanjut sekarang':'Lanjut';
+ $('ex').hidden=!o||x.key==='keresahan_prioritas';$('oa').value=ans[x.key+'_other']||'';$('nx').textContent=x.type==='single'&&!o?'Lanjut sekarang':'Lanjut';
 }
-const mk=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='ch';b.textContent=label;b.dataset.v=label;b.onclick=fn;return b};
+const mk=(label,fn,txt)=>{const b=document.createElement('button');b.type='button';b.className='ch';b.textContent=txt||label;b.dataset.v=label;b.onclick=fn;return b};
 const prevQ=()=>{for(let j=pos-1;j>=0;j--){const x=S[j];if(x[0]==='q'&&vis(Qk[x[1]]))return j}return -1};
 function ask(x){
  const it=grp(x);seg=x.segment;theme();hud();show('game');$('dbox').hidden=false;$('sb').hidden=true;$('qa').hidden=false;noErr();
- speak(x.n||'l',it.length>1?'Sentuh angka 1 sampai 5 untuk tiap kalimat. Bukan tebak-tebakan, cuma pas atau nggak pas buat kamu.':x.text);
- const h=it.length>1?'1 = Sangat tidak setuju · 3 = Netral · 5 = Sangat setuju':x.help||(x.type==='multi'?'Pilih '+(x.opt?'sesuai yang kamu mau':'minimal 1')+(x.max?', maksimal '+x.max:'')+'.':x.opt?'Boleh dikosongkan.':x.type==='single'?'Pilih satu, langsung lanjut.':'');
+ speak(x.n||'l',it.length>1?'Sentuh angka 1 sampai 4 untuk tiap kalimat. Bukan tebak-tebakan, cuma pas atau nggak pas buat kamu.':x.text);
+ const h=it.length>1?'1 = Sangat tidak setuju · 2 = Tidak setuju · 3 = Setuju · 4 = Sangat setuju':x.help||(x.type==='multi'?'Pilih '+(x.opt?'sesuai yang kamu mau':'minimal 1')+(x.max?', maksimal '+x.max:'')+'.':x.opt?'Boleh dikosongkan.':x.type==='single'?'Pilih satu, langsung lanjut.':x.type==='dropdown'?'Pilih satu dari daftar.':'');
  $('qh').textContent=h;$('qh').hidden=!h;$('bk').disabled=prevQ()<0;$('ex').hidden=true;$('nx').textContent='Lanjut';
  const w=$('opts');w.replaceChildren();
  if(x.type==='text'){
   const t=document.createElement('textarea');t.className='fld';t.maxLength=600;t.value=ans[x.key]||'';t.setAttribute('aria-label',x.text);t.oninput=()=>{ans[x.key]=t.value;noErr();save()};w.append(t);
+ }else if(x.type==='dropdown'){
+  const e=document.createElement('select');e.className='fld';e.setAttribute('aria-label',x.text);
+  e.append(new Option('Pilih jawaban',''));x.options.forEach(o=>e.append(new Option(o,o)));
+  e.value=ans[x.key]||'';e.onchange=()=>{ans[x.key]=e.value;noErr();sfx('pick');save()};w.append(e);
  }else if(x.type==='source-scale'){
   const v=ans[x.key]||{};
-  sel('sumber_informasi').forEach(src=>{
+  srcs().forEach(src=>{
    const f=document.createElement('fieldset'),l=document.createElement('legend'),g=document.createElement('div');l.textContent=src;g.className='g5';
    for(let n=1;n<=5;n++){const b=mk(String(n),()=>{ans[x.key]={...(ans[x.key]||{}),[src]:n};g.querySelectorAll('.ch').forEach(y=>y.classList.toggle('on',y===b));noErr();sfx('pick');save()});b.setAttribute('aria-label',src+': '+n+' dari 5');if(Number(v[src])===n)b.classList.add('on');g.append(b)}
    f.append(l,g);w.append(f);
   });
  }else if(x.type==='scale'){
-  it.forEach(m=>{const d=document.createElement('div'),p=document.createElement('p'),g=document.createElement('div');d.className='sr';g.className='g5';p.textContent=m.text;
-   for(let n=1;n<=5;n++){const b=mk(String(n),()=>{ans[m.key]=n;g.querySelectorAll('.ch').forEach(y=>y.classList.toggle('on',y===b));noErr();sfx('pick');save()});b.setAttribute('aria-label',m.text+' '+n+' dari 5');if(ans[m.key]===n)b.classList.add('on');g.append(b)}
+  it.forEach(m=>{const d=document.createElement('div'),p=document.createElement('p'),g=document.createElement('div');d.className='sr';g.className='g4';p.textContent=m.text;
+   for(let n=1;n<=4;n++){const b=mk(String(n),()=>{ans[m.key]=n;g.querySelectorAll('.ch').forEach(y=>y.classList.toggle('on',y===b));noErr();sfx('pick');save()});b.setAttribute('aria-label',m.text+' '+n+' dari 4');if(ans[m.key]===n)b.classList.add('on');g.append(b)}
    d.append(p,g);w.append(d)});
  }else{
   const g=document.createElement('div');g.className='opts';g.setAttribute('role','group');g.setAttribute('aria-label',x.text);
-  (x.key==='keresahan_prioritas'?iss():x.options).forEach((o,i)=>{const h=x.groups&&x.groups.find(y=>y[1]===i);if(h){const p=document.createElement('p');p.className='gh';p.textContent=h[0];g.append(p)}g.append(mk(o,()=>pick(x,o)))});
+  (x.key==='keresahan_prioritas'?iss():x.options).forEach((o,i)=>{const h=x.groups&&x.groups.find(y=>y[1]===i);if(h){const p=document.createElement('p');p.className='gh';p.textContent=h[0];g.append(p)}
+   const txt=x.key==='keresahan_prioritas'&&o===LN?'Lainnya: '+String(ans.keresahan_dialami_other||'').trim():'';
+   g.append(mk(o,()=>pick(x,o),txt))});
   w.append(g);paint(x);
  }
 }
@@ -374,7 +374,7 @@ function nextQ(){clearTimeout(tm);const x=S[pos];if(!x||x[0]!=='q')return;const 
 function chapter(n){
  seg=n;theme();hud();show('game');$('ob').hidden=n===1;
  if(n>1){const b=BD[n-2];$('oe').textContent=b[0];$('on').textContent='Lencana: '+b[1]+' (+20 XP)';if(!scored['ch'+(n-1)]){scored['ch'+(n-1)]=1;gain(20)}burst();sfx('ch')}
- $('ok1').textContent='Bab '+n+' dari 9';$('oh').textContent=CH[n-1];$('oq').textContent='Misi: '+QT[n-1];$('od').textContent=n===1?'Berangkat':'Lanjut jalan';$('ov').hidden=false;hud();$('od').focus();
+ $('ok1').textContent='Bab '+n+' dari '+CH.length;$('oh').textContent=CH[n-1];$('oq').textContent='Misi: '+QT[n-1];$('od').textContent=n===1?'Berangkat':'Lanjut jalan';$('ov').hidden=false;hud();$('od').focus();
 }
 function walk(){show('game');['dbox','qa','sb','qh'].forEach(i=>$(i).hidden=true);$('npc').classList.remove('in');$('scene').classList.add('walk');clearTimeout(tm);tm=setTimeout(endWalk,RM?300:1600)}
 function endWalk(){if(!S[pos]||S[pos][0]!=='w')return;clearTimeout(tm);$('scene').classList.remove('walk');$('dbox').hidden=false;pos++;save();run()}
@@ -388,8 +388,8 @@ function run(){
  fin();
 }
 function fin(){
- seg=9;theme();show('fin');if(!scored.ch9){scored.ch9=1;gain(20)}hud();const l=lvl(),p=$('npc');p.textContent='💎';p.classList.add('in');
- $('sh').textContent=BD.map(b=>b[0]).join(' ');$('fs').textContent='Level '+(l+1)+', '+LV[l][1]+' · '+xp+' XP · 9 lencana';burst();sfx('ch');save();
+ seg=CH.length;theme();show('fin');if(!scored['ch'+CH.length]){scored['ch'+CH.length]=1;gain(20)}hud();const l=lvl(),p=$('npc');p.textContent='💎';p.classList.add('in');
+ $('sh').textContent=BD.map(b=>b[0]).join(' ');$('fs').textContent='Level '+(l+1)+', '+LV[l][1]+' · '+xp+' XP · '+BD.length+' lencana';burst();sfx('ch');save();
 }
 async function submit(){
  if(saving||done)return;
@@ -398,7 +398,7 @@ async function submit(){
  saving=true;$('sv').disabled=true;$('se').hidden=true;
  const old=(ls.get(PEND)||{}).p||{},p=Object.fromEntries(KEYS.map(k=>[k,NUM.has(k)?0:'']));
  p.submission_id=old.submission_id||'sub-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);p.submission_status='completed';
- Q.forEach(x=>{if(!vis(x))return;const v=ans[x.key],o=y=>y===LN?'Lainnya: '+String(ans[x.key+'_other']||'').trim():String(y);
+ Q.forEach(x=>{if(!vis(x))return;const v=ans[x.key],o=y=>y===LN?'Lainnya: '+String(ans[oth(x.key)+'_other']||'').trim():String(y);
   if(x.type==='multi'&&Array.isArray(v))p[x.key]=JSON.stringify(v.map(o));
   else if(x.type==='source-scale')p[x.key]=v&&Object.keys(v).length?JSON.stringify(v):'';
   else if(v!=null)p[x.key]=NUM.has(x.key)?Number(v)||0:o(v)});
@@ -412,7 +412,7 @@ async function submit(){
 }
 function begin(){
  try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
- if(!(ls.get(KEY)&&pos>0)){ans={_scn:['rani','dimas','sinta'][Math.floor(Math.random()*3)]};pos=0;xp=0;streak=0;scored={};seg=1;save()}
+ if(!(ls.get(KEY)&&pos>0)){ans={};pos=0;xp=0;streak=0;scored={};seg=1;save()}
  show('game');run();
 }
 $('go').onclick=begin;$('od').onclick=()=>{$('ov').hidden=true;pos++;save();run()};
@@ -427,7 +427,7 @@ $('rs').onclick=()=>{if(!rst){rst=true;$('rs').textContent='Yakin? Klik lagi unt
  [KEY,DONE,PEND].forEach(ls.del);ans={};pos=0;xp=0;streak=0;scored={};seg=1;done=false;rst=false;$('rs').textContent='Mulai dari awal';$('go').textContent='Mulai petualangan';$('ov').hidden=true;theme();show('start');hud()};
 HE.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='ch'+(i?'':' on');b.dataset.v=h[0];b.innerHTML='<b>'+h[0]+'</b>'+h[1];b.onclick=()=>{hero=h[0];document.querySelectorAll('#cls .ch').forEach(y=>y.classList.toggle('on',y===b));$('hero').textContent=hero;sfx('pick');save()};$('cls').append(b)});
 const d0=ls.get(DONE),s0=ls.get(KEY);
-if(d0){ans=d0.ans||{};xp=d0.xp||0;hero=d0.hero||hero;done=true;seg=9;theme();show('ok');$('sh2').textContent=BD.map(b=>b[0]).join(' ');hud()}
+if(d0){ans=d0.ans||{};xp=d0.xp||0;hero=d0.hero||hero;done=true;seg=CH.length;theme();show('ok');$('sh2').textContent=BD.map(b=>b[0]).join(' ');hud()}
 else{if(s0&&s0.ans){({ans,pos,xp,streak,scored,hero,seg}=s0);$('go').textContent='Lanjutkan petualangan';document.querySelectorAll('#cls .ch').forEach(y=>y.classList.toggle('on',y.dataset.v===hero))}theme();hud()}
 </script>
 </body></html>
