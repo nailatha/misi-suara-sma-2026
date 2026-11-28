@@ -140,7 +140,7 @@ const Q=[],add=(segment,key,type,text,o='',r={})=>Q.push({segment,key,type,text,
 
 /* ---- Segmen 1: Pembuka dan Profil Dasar ---- */
 add(1,'kelas','single','Kamu sekarang kelas berapa?','Kelas 10|Kelas 11|Kelas 12');
-add(1,'jenis_sekolah','single','Jenis sekolahmu apa?','SMA|SMK|MA|Lainnya');
+add(1,'jenis_sekolah','text','Apa nama sekolahmu?','',{line:1,help:'Tulis nama sekolahmu, misalnya SMAN 1 Bandung.'});
 add(1,'usia','dropdown','Usiamu sekarang berapa tahun?','14|15|16|17|18|19 atau lebih');
 add(1,'tempat_tinggal','single','Tempat tinggalmu lebih mirip yang mana?','Perkotaan|Pinggiran kota|Pedesaan|Daerah terpencil atau kepulauan');
 add(1,'gender','single','Gender kamu?','Laki-laki|Perempuan|Memilih tidak menjawab',{opt:1});
@@ -177,7 +177,7 @@ add(5,'bahas_dengan_siapa','multi','Kalau ada hal yang bikin kamu penasaran atau
 add(5,'frekuensi_diskusi','single','Seberapa sering kamu ngobrol soal isu sosial, berita, atau kebijakan?','Sering|Kadang|Jarang|Hampir tidak pernah');
 add(5,'sikap_beda_pendapat','single','Kalau temanmu punya pendapat yang beda dari kamu, biasanya kamu gimana?','Ikut diam|Ngobrol santai dan dengar alasannya|Berdebat sampai menang|Jadi menjauh atau malas ngobrol lagi|Tergantung orangnya');
 add(5,'sumber_informasi','multi','Dari mana kamu paling sering dapat informasi tentang berita atau isu negara?','TikTok|Instagram|YouTube|X (Twitter)|Grup chat|TV|Situs berita|Guru atau pelajaran|Orang tua|Teman|'+NOINFO,{max:3,ex:[NOINFO]});
-add(5,'kepercayaan_sumber','source-scale','Dari sumber yang kamu pilih, seberapa kamu percaya informasinya?','',{help:'1 = Sangat tidak percaya, 5 = Sangat percaya.',w:sumber});
+add(5,'kepercayaan_sumber','source-scale','Dari sumber yang kamu pilih, seberapa kamu percaya informasinya?','',{help:'1 = Sangat tidak percaya, 4 = Sangat percaya.',w:sumber});
 add(5,'reaksi_berita','single','Saat lihat berita atau video yang bikin kaget atau marah, biasanya kamu gimana?','Langsung bagikan|Cek dulu dari sumber lain|Tanya orang yang lebih tahu|Diamkan aja|Tergantung isinya');
 [['tahu_cek_hoaks','Aku tahu cara mengecek apakah sebuah berita benar atau hoaks.'],['pernah_percaya_salah','Aku pernah percaya info yang ternyata salah.'],['polarisasi_medsos','Aku merasa banyak orang di media sosial gampang terbawa emosi kalau bahas politik atau pemerintah.']].forEach(a=>add(5,a[0],'scale',a[1],'',{g:'c'}));
 add(5,'perasaan_debat_medsos','text','Kalau kamu lihat perdebatan panas di media sosial, biasanya perasaanmu apa?','',{opt:1});
@@ -346,7 +346,7 @@ function ask(x){
  $('qh').textContent=h;$('qh').hidden=!h;$('bk').disabled=prevQ()<0;$('ex').hidden=true;$('nx').textContent='Lanjut';
  const w=$('opts');w.replaceChildren();
  if(x.type==='text'){
-  const t=document.createElement('textarea');t.className='fld';t.maxLength=600;t.value=ans[x.key]||'';t.setAttribute('aria-label',x.text);t.oninput=()=>{ans[x.key]=t.value;noErr();save()};w.append(t);
+  const t=document.createElement(x.line?'input':'textarea');t.className='fld';t.maxLength=x.line?150:600;if(x.line)t.autocomplete='off';t.value=ans[x.key]||'';t.setAttribute('aria-label',x.text);t.oninput=()=>{ans[x.key]=t.value;noErr();save()};w.append(t);
  }else if(x.type==='dropdown'){
   const e=document.createElement('select');e.className='fld';e.setAttribute('aria-label',x.text);
   e.append(new Option('Pilih jawaban',''));x.options.forEach(o=>e.append(new Option(o,o)));
@@ -354,8 +354,8 @@ function ask(x){
  }else if(x.type==='source-scale'){
   const v=ans[x.key]||{};
   srcs().forEach(src=>{
-   const f=document.createElement('fieldset'),l=document.createElement('legend'),g=document.createElement('div');l.textContent=src;g.className='g5';
-   for(let n=1;n<=5;n++){const b=mk(String(n),()=>{ans[x.key]={...(ans[x.key]||{}),[src]:n};g.querySelectorAll('.ch').forEach(y=>y.classList.toggle('on',y===b));noErr();sfx('pick');save()});b.setAttribute('aria-label',src+': '+n+' dari 5');if(Number(v[src])===n)b.classList.add('on');g.append(b)}
+   const f=document.createElement('fieldset'),l=document.createElement('legend'),g=document.createElement('div');l.textContent=src;g.className='g4';
+   for(let n=1;n<=4;n++){const b=mk(String(n),()=>{ans[x.key]={...(ans[x.key]||{}),[src]:n};g.querySelectorAll('.ch').forEach(y=>y.classList.toggle('on',y===b));noErr();sfx('pick');save()});b.setAttribute('aria-label',src+': '+n+' dari 4');if(Number(v[src])===n)b.classList.add('on');g.append(b)}
    f.append(l,g);w.append(f);
   });
  }else if(x.type==='scale'){
