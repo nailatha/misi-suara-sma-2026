@@ -53,7 +53,7 @@ fieldset{border:1px solid var(--ln);border-radius:14px;padding:8px;margin:8px 0 
 .bdg{text-align:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}.bdg span{display:block;font-size:64px;line-height:1.2}
 .sh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0;font-size:28px}
 .ov{position:absolute;inset:0;background:#12302af2;color:var(--cr);display:grid;place-items:center;text-align:center;padding:24px;z-index:6;animation:fi .4s}
-.ov h2{font-size:34px;margin:6px 0}.ov .pr{background:var(--gold);color:var(--dk);margin-top:18px}
+.ov .sc{color:var(--cr);border-color:#ffffff66}.ov h2{font-size:34px;margin:6px 0}.ov .pr{background:var(--gold);color:var(--dk);margin-top:18px}
 #tc{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:6px;align-items:center;z-index:20;pointer-events:none}
 .tt{background:var(--dk);color:var(--gold);border:2px solid var(--gold);padding:6px 14px;border-radius:99px;font-weight:800;font-size:14px;animation:tt 1.5s ease forwards}
 .cf{position:fixed;top:38%;font-size:22px;pointer-events:none;z-index:30;animation:cf 1.5s ease-out forwards}
@@ -80,7 +80,7 @@ window.dataSdk={async init(){return{isOk:true}},async create(p){try{await fetch(
  <div class="ui">
   <section id="start">
    <h2>Misi suara kamu.</h2>
-   <p>Kota Aksara kehilangan suaranya, dan kamu dipanggil buat ngumpulin serpihannya. Ini bukan ujian dan nggak ada jawaban yang salah. XP dan lencana cuma buat seru-seruan, bukan nilai. Tanpa nama, berhenti kapan aja, progres kesimpan otomatis.</p>
+   <p>Assessment ini untuk memahami kondisi anak SMA di Indonesia sekarang, calon pemimpin masa depan. Kita butuh lebih banyak anak muda yang peduli dan kritis soal yang terjadi di negeri ini. Mulai dari suaramu.</p><p class="mut">Bukan ujian dan tidak ada jawaban salah. XP dan lencana cuma buat seru-seruan. Tanpa nama siswa, progres tersimpan otomatis.</p>
    <p class="mut" style="margin-bottom:0">Pilih kelas karaktermu:</p>
    <div class="cls" id="cls" role="group" aria-label="Pilih kelas karakter"></div>
    <button id="go" class="pr" type="button" style="width:100%">Mulai petualangan</button>
@@ -99,21 +99,21 @@ window.dataSdk={async init(){return{isOk:true}},async create(p){try{await fetch(
   <section id="fin" class="cen" hidden>
    <div class="bdg"><span>💎</span></div>
    <h2>Kristal Gema menyala.</h2>
-   <p>Kamu meletakkan serpihan terakhir di altar. Kristal berdenyut, lalu cahaya hangat mengalir ke seluruh bukit. Di bawah sana, lampu kelas menyala satu per satu.</p>
+   <p>Semua serpihan sudah terkumpul.</p>
    <div class="sh" id="sh"></div><p id="fs" style="font-weight:700"></p>
-   <p class="mut">Satu langkah terakhir: kirim suaramu ke kristal.</p>
+   <p class="mut">Kirim jawabanmu sekarang.</p>
    <p id="se" class="er" role="alert" hidden></p>
    <div class="bt"><button id="fb" class="sc" type="button">↶ Sebelumnya</button><button id="sv" class="pr" type="button">Kirim jawabanku</button></div>
   </section>
   <section id="ok" class="cen" hidden>
    <div class="bdg"><span>🌟</span></div>
    <h2>Misi tuntas. Makasih ya!</h2>
-   <p>“Terima kasih sudah mengisi! Jawabanmu membantu kami memahami anak SMA sekarang.” Kata Gema, sebelum cahayanya makin terang.</p>
+   <p>Terima kasih sudah mengisi! Jawabanmu membantu kami memahami anak SMA sekarang.</p>
    <div class="sh" id="sh2"></div>
   </section>
   <div class="row" style="display:flex;justify-content:flex-end;margin-top:14px"><button id="rs" type="button" style="color:#ae623e;text-decoration:underline;font-size:12px;font-weight:700">Mulai dari awal</button></div>
  </div>
- <div class="ov" id="ov" hidden><div><div id="ob" class="bdg" hidden><span id="oe"></span><b id="on"></b></div><p class="mut" style="color:#c8d8c2;margin:14px 0 0" id="ok1"></p><h2 id="oh"></h2><p id="oq"></p><button id="od" class="pr" type="button">Berangkat</button></div></div>
+ <div class="ov" id="ov" hidden><div><div id="ob" class="bdg" hidden><span id="oe"></span><b id="on"></b></div><p class="mut" style="color:#c8d8c2;margin:14px 0 0" id="ok1"></p><h2 id="oh"></h2><p id="oq"></p><div class="bt" style="justify-content:center;margin-top:18px"><button id="ob2" class="sc" type="button">↶ Kembali</button><button id="od" class="pr" type="button" style="flex:0 1 auto;margin-top:0">Berangkat</button></div></div></div>
 </main>
 <p class="foot">Tanpa nama siswa. Ini bukan ujian dan tidak ada nilainya.</p>
 </div>
@@ -126,8 +126,9 @@ const CH=['Gerbang Profil','Taman Minat','Lorong Pengalaman','Kursi di Atas Awan
 const QT=['Isi buku tamu Pak Jaga','Temukan irama Taman Minat','Dengarkan dinding lorong','Duduk di Kursi Sehari','Pilah kabar di hutan','Letakkan serpihan di altar'];
 const BD=[['🗝️','Kunci Gerbang'],['🎧','Headset Minat'],['🔦','Senter Lorong'],['🪁','Layang-layang Ide'],['🍃','Daun Hutan'],['⛰️','Bendera Puncak']];
 const TH=[['#fbd6a5','#fdf0d0','🏫   🌳   🚲   🌳','#8fb98f'],['#b8e6b0','#f3f7c4','🌳   ⛲   🎪   🌸','#6faa6c'],['#3d5a6b','#7a9ba3','🕯️   🚪   🪑   🕸️','#4a5d63'],['#7fc4ff','#e6f5ff','☁️   🪁   ☁️   🎈','#cfe6f5'],['#2f6b4f','#8cc18a','🌲   🍄   🌲   🦉','#3f7a52'],['#1c2a5a','#6b5aa0','⭐   💎   🌙   ⭐','#4a4a7a']];
-const LV=[[0,'Pendatang'],[110,'Pengelana'],[250,'Pencari Jejak'],[400,'Penjaga Suara'],[560,'Pahlawan Gema']];
-const HE=[['🧙','Penyihir'],['🧝','Pemanah'],['🦸','Ksatria'],['🥷','Bayangan']],OKS=['Serpihan didapat.','Mantap.','Tersimpan.','Siap.','Noted.'];
+/* Level mengikuti kemajuan menjawab (persen), bukan XP. XP cuma hiasan. */
+const LV=[[0,'Pendatang'],[20,'Pengelana'],[40,'Pencari Jejak'],[60,'Penjaga Suara'],[80,'Pahlawan Gema']];
+const HE=[['🧙','Penyihir'],['🧝','Pemanah'],['🦸','Ksatria'],['🕵️','Bayangan']],OKS=['Serpihan didapat.','Mantap.','Tersimpan.','Siap.','Noted.'];
 const N={n:['',''],l:['🏮','Lintang'],pj:['💂','Pak Jaga'],dj:['🎧','Kak Remix'],kt:['👴','Kakek Bangku'],mt:['🦉','Kak Mentor'],hn:['👻','Hantu Bangku Patah'],kr:['🔮','Bola Resonansi'],sg:['🪑','Kursi Batu'],lw:['🪁','Layang-layang Waktu'],tp:['🐿️','Si Tupai Kabar'],rb:['🦊','Rubah Pengecek'],sl:['🎭','Dua Siluet'],gm:['💎','Gema']};
 const NONE=['Tidak ada yang pernah kualami','Aku belum pernah kepikiran soal ini'];
 const NOTALK='Nggak dibahas dengan siapa-siapa',NOINFO='Tidak pernah cari tahu';
@@ -155,7 +156,7 @@ add(2,'platform','multi','Platform apa yang paling sering kamu pakai?','TikTok|I
 add(2,'jam_hp','single','Dalam sehari, berapa jam kamu pakai HP untuk hiburan dan media sosial?','Kurang dari 1 jam|1-3 jam|3-5 jam|5-7 jam|Lebih dari 7 jam');
 add(2,'konten_ditonton','multi','Konten apa yang paling sering kamu tonton?','Komedi atau hiburan|Musik|Game|Tips belajar|Berita atau isu sosial|Olahraga|Gaya hidup atau fashion|Horor atau misteri|Sains atau edukasi|Religi|Podcast|'+LN,{max:3});
 add(2,'pendapat_didengar','multi','Pendapat siapa yang paling sering kamu dengarkan?','Teman|Orang tua|Guru|Kakak atau saudara|Kreator atau influencer|Tokoh agama|Tidak ada',{max:2});
-add(2,'orang_dikagumi','text','Sebutkan satu orang yang kamu kagumi (selain tokoh politik) dan kenapa.','',{opt:1,help:'Boleh siapa saja: kenalan, kreator, atlet, guru, dan lainnya. Satu kalimat cukup.'});
+add(2,'orang_dikagumi','text','Sebutkan satu orang yang kamu kagumi (selain tokoh politik) dan kenapa.','',{help:'Boleh siapa saja: kenalan, kreator, atlet, guru, dan lainnya. Satu kalimat cukup.'});
 add(2,'cara_belajar','multi','Cara apa yang paling asyik buatmu untuk belajar hal baru?','Video pendek|Game atau kuis|Diskusi kelompok|Cerita atau studi kasus|Tantangan atau proyek|Presentasi atau ceramah|Baca artikel',{max:2});
 
 /* ---- Segmen 3: Pengalaman dan Keresahan ---- */
@@ -169,8 +170,8 @@ add(3,'tanggung_jawab','multi','Menurutmu siapa yang seharusnya bertanggung jawa
 
 /* ---- Segmen 4: "Andai Aku Jadi..." ---- */
 add(4,'andai_presiden','single','Kalau kamu jadi presiden sehari dan hanya boleh pakai uang negara untuk satu hal, kamu pilih apa?','Sekolah murah atau gratis|Lapangan kerja|Kesehatan|Transportasi|Internet dan sinyal|Lingkungan|Keamanan|'+LN);
-add(4,'alasan_presiden','text','Kenapa itu yang kamu pilih?','',{opt:1});
-add(4,'indonesia_10tahun','text','Bayangkan 10 tahun lagi. Indonesia seperti apa yang kamu mau?','',{opt:1});
+add(4,'alasan_presiden','text','Kenapa itu yang kamu pilih?','');
+add(4,'indonesia_10tahun','text','Bayangkan 10 tahun lagi. Indonesia seperti apa yang kamu mau?','');
 
 /* ---- Segmen 5: Kebiasaan Berdiskusi dan Sumber Informasi ---- */
 add(5,'bahas_dengan_siapa','multi','Kalau ada hal yang bikin kamu penasaran atau kesal tentang kejadian di sekitar atau berita, biasanya kamu bahas dengan siapa?','Teman|Keluarga|Guru|Orang di media sosial|'+NOTALK+'|'+LN,{ex:[NOTALK]});
@@ -195,101 +196,50 @@ const NUM=new Set('suara_didengar khawatir_masa_depan bisa_lebih_baik sudah_begi
 const s=(w,t,c)=>['s',w,t,c],q=k=>['q',k],W=['w'];
 const S=[
 ['c',1],
-s('n','Pagi hampir habis dan kamu masih berdiri di depan gerbang sekolah yang catnya mengelupas. Anehnya, jalan di depanmu nggak berakhir di jalan raya. Jalannya terus naik ke arah bukit yang belum pernah kamu lihat.'),
-s('l','Psst. Kamu bisa lihat aku, kan? Syukurlah. Namaku Lintang, lentera paling nggak penting di Kota Aksara.'),
-s('l','Halo! Ini bukan ujian dan tidak ada nilainya. Jawab sesuai yang kamu alami aja.'),
-s('l','Di puncak bukit ada Kristal Gema. Dulu dia nyimpen suara semua anak sekolah sini. Sekarang redup, soalnya makin sedikit yang ngomong jujur.'),
-s('l','Aku butuh orang buat ngumpulin Serpihan Suara. Bukan jawaban yang dibagus-baguskan, cukup yang beneran. Mau jalan bareng?'),
-s('n','Pintu pos jaga berderit. Seorang bapak berseragam keluar sambil memeluk buku tamu tebal yang sampulnya sudah kusam.'),
-q('kelas'),q('jenis_sekolah'),q('usia'),q('tempat_tinggal'),
-s('pj','Beberapa lagi, terus kamu boleh lewat. Janji. Kalau ada pertanyaan yang boleh dikosongkan, bakal ada tulisannya.'),
-q('gender'),q('rencana_lulus'),
-s('pj','Sekarang soal gimana caramu biasanya nyambung ke dunia luar.'),
+s('l','Hai, aku Lintang. Assessment ini untuk memahami kondisi anak SMA di Indonesia sekarang, calon pemimpin masa depan. Kita butuh lebih banyak anak muda yang peduli dan kritis soal yang terjadi di negeri ini, dan itu mulai dari suaramu.'),
+s('l','Bukan ujian dan nggak ada jawaban salah. Jawab sesuai yang kamu alami aja.'),
+s('pj','Isi buku tamu dulu ya. Pertanyaan yang boleh dikosongkan bakal ada tulisannya.'),
+q('kelas'),q('jenis_sekolah'),q('usia'),q('tempat_tinggal'),q('gender'),q('rencana_lulus'),
+s('pj','Sekarang soal akses internetmu.'),
 q('perangkat'),q('sumber_internet'),
-s('pj','Satu lagi, dan ini boleh dilewatin kalau kamu nggak nyaman.'),
+s('pj','Yang ini boleh dilewati kalau kamu nggak nyaman.'),
 q('kondisi_ekonomi'),
-s('pj','Beres. Gerbangnya kubuka. Hati-hati ya, jalan di luar sana berisik.'),
+s('pj','Selesai. Gerbang kubuka.'),
 ['c',2],W,
-s('n','Jalan berbelok ke taman. Ada yang rebahan di rumput pakai headset, ada yang rekam video sampai diulang tiga kali. Dari speaker kecil terdengar lagu yang entah kenapa familiar.'),
-s('dj','Yo! Lagi nyari playlist apa nyari diri sendiri? Dua-duanya bisa di sini.'),
-q('hobi'),
-s('dj','Terus, platform mana yang paling sering kamu buka?'),
-q('platform'),
-s('dj','Dan sehari kamu habisin berapa jam di layar? Santai, ini bukan sidang.'),
-q('jam_hp'),
-s('dj','Di layar itu, biasanya kamu nonton apa?'),
-q('konten_ditonton'),
-s('n','Di bangku taman, seorang kakek duduk sendirian. Kelihatannya udah lama nunggu orang buat diajak ngobrol.'),
-s('kt','Banyak yang lewat sini sambil pencet-pencet HP. Tapi kalau lagi bingung, kamu biasanya dengerin siapa?'),
-q('pendapat_didengar'),
-s('kt','Kalau ada satu orang yang bikin kamu kagum, siapa? Boleh siapa aja, asal bukan tokoh politik.'),
-q('orang_dikagumi'),
-s('kt','Hm. Kalau mau lanjut, temui burung hantu di pohon besar. Dia pintar, tapi cerewet.'),
-s('mt','Hoo. Belajar itu kayak jalan: ada yang cepat kalau lari, ada yang lambat tapi ingat. Kamu yang mana?'),
-q('cara_belajar'),
+s('dj','Yo! Sekarang soal hobi, media, dan siapa yang kamu dengar.'),
+q('hobi'),q('platform'),q('jam_hp'),q('konten_ditonton'),q('pendapat_didengar'),q('orang_dikagumi'),q('cara_belajar'),
 ['c',3],W,
-s('n','Taman memudar di belakangmu. Lorongnya sempit dan lampunya redup. Dindingnya penuh bekas hari-hari yang pernah lewat: coretan, tempelan, bangku patah.'),
-s('l','Hati-hati, di sini sunyi. Tapi banyak cerita nyangkut di dinding. Ingat lagi ya, ini bukan ujian dan tidak ada nilainya. Jawab sesuai yang kamu alami aja.'),
-s('n','Dari balik bangku yang patah, muncul bayangan putih mungil yang kelihatan lebih canggung daripada seram.'),
-s('hn','Jangan takut, aku hantu bangku patah di pojok kelas. Aku cuma lihat banyak hal. Kalau kamu, sebulan terakhir ini lihat atau ngalamin apa?'),
-q('keresahan_dialami'),
-s('hn','Dari semua yang kamu pilih tadi, mana yang paling ganggu?',()=>iss().length>0),
-q('keresahan_prioritas'),
-s('hn','Soal yang paling ganggu itu, aku penasaran sedikit lagi.',P),
-q('frekuensi_keresahan'),q('keresahan_kebijakan'),q('reaksi_keresahan'),
-s('hn','Satu lagi, terus kamu boleh keluar dari lorong ini.'),
-q('tanggung_jawab'),
-s('n','Di ujung lorong, melayang bola kaca kecil yang bergetar, seperti menunggu disentuh.'),
+s('hn','Sekarang soal yang kamu alami atau lihat sebulan terakhir.'),
+q('keresahan_dialami'),q('keresahan_prioritas'),q('frekuensi_keresahan'),q('keresahan_kebijakan'),q('reaksi_keresahan'),q('tanggung_jawab'),
 q('suara_didengar'),
 ['c',4],W,
-s('n','Lorong membuka ke halaman luas di atas awan. Angin menerbangkan kertas-kertas kosong ke langit, dan entah kenapa semuanya kelihatan masih bisa diisi.'),
-s('n','Di tengah halaman ada kursi besar dari batu putih. Papan kecil di sampingnya bertuliskan: “Kursi ini bukan milik siapa-siapa. Duduklah satu hari.”'),
-s('sg','Ada satu aturan: uang negara cuma bisa dipakai untuk satu hal. Pilih dengan hati-hati.'),
-q('andai_presiden'),
-s('sg','Menarik. Boleh cerita sedikit alasannya?'),
-q('alasan_presiden'),
-s('n','Sebuah layang-layang bening turun dari langit dan berhenti tepat di depan wajahmu.'),
-s('lw','Aku bisa terbang ke sepuluh tahun lagi dan pulang bawa kabar. Tapi kamu yang nentuin kabarnya.'),
-q('indonesia_10tahun'),
+s('sg','Andai kamu yang pegang kendali. Pilih dengan hati-hati.'),
+q('andai_presiden'),q('alasan_presiden'),q('indonesia_10tahun'),
 ['c',5],W,
-s('n','Hutannya penuh papan penunjuk yang arahnya beda-beda, dan dari semak ada yang berbisik, “Eh, lo udah lihat ini belum?”'),
-s('tp','Kabar baru! Kabar baru! Eh, kamu duluan deh. Bagian ini tentang gimana kamu ngobrol dan cari informasi.'),
-s('tp','Tidak ada jawaban benar atau salah, kok.'),
-q('bahas_dengan_siapa'),q('frekuensi_diskusi'),
-s('n','Di ujung jalan setapak, dua siluet berseragam berdiri berhadapan. Kelihatannya mereka lagi nggak sepakat soal sesuatu.'),
-q('sikap_beda_pendapat'),
-s('tp','Kabar itu datangnya dari mana-mana. Kamu dapat dari mana aja?'),
-q('sumber_informasi'),
-s('tp','Tiap sumber ada isinya. Kamu percaya yang mana, dan seberapa?',sumber),
-q('kepercayaan_sumber'),
-s('n','Tiba-tiba ada suara ribut di semak. Layar-layar kecil berkedip, dan ada video yang kelihatannya bikin geger.'),
-q('reaksi_berita'),
-s('rb','Aku rubah yang kerjaannya ngecek. Tiga kalimat ini, pas atau nggak pas buat kamu?'),
-q('tahu_cek_hoaks'),
-s('n','Dari kejauhan terdengar keramaian: orang-orang berdebat panas lewat layar.'),
-q('perasaan_debat_medsos'),
+s('tp','Sekarang soal gimana kamu ngobrol dan cari informasi. Nggak ada jawaban benar atau salah.'),
+q('bahas_dengan_siapa'),q('frekuensi_diskusi'),q('sikap_beda_pendapat'),q('sumber_informasi'),q('kepercayaan_sumber'),q('reaksi_berita'),q('tahu_cek_hoaks'),q('perasaan_debat_medsos'),
 ['c',6],W,
-s('n','Pohon makin jarang dan cahaya makin terang. Jalannya menanjak dan kakimu mulai pegal, tapi dari atas sana kota nyalain lampunya satu per satu.'),
-s('n','Di puncak, Kristal Gema melayang di atas altar batu. Cahayanya masih redup, tapi serpihan di tasmu mulai bergetar.'),
-s('gm','Aku dengar semuanya. Perjalananmu, jawabanmu, bahkan yang kamu lewati.'),
-q('hal_lain'),q('bersedia_fgd'),
-s('gm','Satu pertanyaan terakhir, soal perjalanan ini.'),
-q('feedback_kuesioner'),
-s('gm','Terima kasih sudah mengisi! Jawabanmu membantu kami memahami anak SMA sekarang. Taruh serpihan terakhir di altar.'),
+s('gm','Hampir selesai. Tinggal beberapa pertanyaan penutup.'),
+q('hal_lain'),q('bersedia_fgd'),q('feedback_kuesioner'),
+s('gm','Terima kasih sudah mengisi! Jawabanmu membantu kami memahami anak SMA sekarang.'),
 ['f']];
 
-const KEY='misi-suara-v4',DONE='misi-suara-v4-done',PEND='misi-suara-v4-pending';
+const KEY='misi-suara-v5',DONE='misi-suara-v5-done',PEND='misi-suara-v5-pending';
+/* Tanda versi alur: progres tersimpan dari alur lama otomatis dibuang supaya tidak melompati pertanyaan. */
+const SIG=S.map(x=>x.slice(0,3).join('~')).join('|').split('').reduce((a,c)=>(a*31+c.charCodeAt(0))|0,0);
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-const save=()=>ls.set(KEY,{ans,pos,xp,streak,scored,hero,seg});
+const save=()=>ls.set(KEY,{ans,pos,xp,streak,scored,hero,seg,sig:SIG});
 const vis=x=>!x.w||x.w(),Qk=Object.fromEntries(Q.map(x=>[x.key,x]));
 [['pj','kelas jenis_sekolah usia tempat_tinggal gender rencana_lulus perangkat sumber_internet kondisi_ekonomi'],['dj','hobi platform jam_hp konten_ditonton'],['kt','pendapat_didengar orang_dikagumi'],['mt','cara_belajar'],['hn','keresahan_dialami keresahan_prioritas frekuensi_keresahan keresahan_kebijakan reaksi_keresahan tanggung_jawab'],['kr','suara_didengar'],['sg','andai_presiden alasan_presiden'],['lw','indonesia_10tahun'],['tp','bahas_dengan_siapa frekuensi_diskusi sumber_informasi kepercayaan_sumber reaksi_berita'],['sl','sikap_beda_pendapat'],['rb','tahu_cek_hoaks perasaan_debat_medsos'],['gm','hal_lain bersedia_fgd feedback_kuesioner']].forEach(a=>a[1].split(' ').forEach(k=>Qk[k].n=a[0]));
 const grp=x=>x.g?Q.filter(y=>y.g===x.g):[x],firsts=()=>Q.filter(x=>vis(x)&&(!x.g||Q.find(y=>y.g===x.g)===x));
 const show=id=>['start','game','fin','ok'].forEach(v=>$(v).hidden=v!==id);
-const lvl=()=>{let i=0;LV.forEach((l,j)=>{if(xp>=l[0])i=j});return i};
+const prog=()=>{const f=firsts();return f.length?f.filter(x=>scored[x.key]).length/f.length:0};
+const finished=()=>!$('fin').hidden||!$('ok').hidden;
+const lvl=()=>{if(finished())return LV.length-1;const p=prog()*100;let i=0;LV.forEach((l,j)=>{if(p>=l[0])i=j});return i};
 function theme(){const t=TH[seg-1],c=$('scene');c.style.background='linear-gradient('+t[0]+','+t[1]+')';c.style.setProperty('--g',t[3]);$('props').innerHTML=t[2].split(/ +/).map(e=>'<span>'+e+'</span>').join('');$('loc').textContent=CH[seg-1];$('hero').textContent=hero}
 function hud(){
  const i=lvl(),a=LV[i][0],b=(LV[i+1]||[a+200])[0],f=firsts(),c=f.filter(x=>x.segment===seg);
- $('lv').textContent='Lv '+(i+1)+' · '+LV[i][1];$('xp').textContent=xp+' XP';$('bar').style.width=Math.min(100,(xp-a)/(b-a)*100)+'%';
+ $('lv').textContent='Lv '+(i+1)+' · '+LV[i][1];$('xp').textContent=xp+' XP';$('bar').style.width=(finished()?100:Math.round(prog()*100))+'%';
  $('sp').textContent='💠 '+f.filter(x=>scored[x.key]).length+'/'+f.length;
  $('qn').textContent='📜 Misi: '+QT[seg-1];$('qc').textContent=c.filter(x=>scored[x.key]).length+'/'+c.length;
 }
@@ -311,11 +261,11 @@ function chk(x){
  return'';
 }
 const valid=x=>{const m=chk(x);if(m){err(m);return false}return true};
-function gain(g){const l0=lvl();xp+=g;if(lvl()>l0)setTimeout(()=>{toast('Naik level: '+LV[lvl()][1]+'!');sfx('lv');burst()},600)}
+function gain(g,l0=lvl()){xp+=g;if(lvl()>l0)setTimeout(()=>{toast('Naik level: '+LV[lvl()][1]+'!');sfx('lv');burst()},600)}
 function award(it){
  if(!it.some(has)){streak=0;return}
- const k=it[0].key;if(scored[k])return;scored[k]=1;
- const g=10+Math.min(streak,5)*2+(it.length-1)*4;streak++;gain(g);
+ const k=it[0].key;if(scored[k])return;const l0=lvl();scored[k]=1;
+ const g=10+Math.min(streak,5)*2+(it.length-1)*4;streak++;gain(g,l0);
  toast('💠 +'+g+' XP'+(streak>=3?' · 🔥 x'+streak:'')+' · '+OKS[xp%5]);sfx('xp');
 }
 function pick(x,v){
@@ -374,7 +324,7 @@ function nextQ(){clearTimeout(tm);const x=S[pos];if(!x||x[0]!=='q')return;const 
 function chapter(n){
  seg=n;theme();hud();show('game');$('ob').hidden=n===1;
  if(n>1){const b=BD[n-2];$('oe').textContent=b[0];$('on').textContent='Lencana: '+b[1]+' (+20 XP)';if(!scored['ch'+(n-1)]){scored['ch'+(n-1)]=1;gain(20)}burst();sfx('ch')}
- $('ok1').textContent='Bab '+n+' dari '+CH.length;$('oh').textContent=CH[n-1];$('oq').textContent='Misi: '+QT[n-1];$('od').textContent=n===1?'Berangkat':'Lanjut jalan';$('ov').hidden=false;hud();$('od').focus();
+ $('ob2').hidden=prevQ()<0;$('ok1').textContent='Bab '+n+' dari '+CH.length;$('oh').textContent=CH[n-1];$('oq').textContent='Misi: '+QT[n-1];$('od').textContent=n===1?'Berangkat':'Lanjut jalan';$('ov').hidden=false;hud();$('od').focus();
 }
 function walk(){show('game');['dbox','qa','sb','qh'].forEach(i=>$(i).hidden=true);$('npc').classList.remove('in');$('scene').classList.add('walk');clearTimeout(tm);tm=setTimeout(endWalk,RM?300:1600)}
 function endWalk(){if(!S[pos]||S[pos][0]!=='w')return;clearTimeout(tm);$('scene').classList.remove('walk');$('dbox').hidden=false;pos++;save();run()}
@@ -415,6 +365,7 @@ function begin(){
  if(!(ls.get(KEY)&&pos>0)){ans={};pos=0;xp=0;streak=0;scored={};seg=1;save()}
  show('game');run();
 }
+$('ob2').onclick=()=>{const j=prevQ();if(j>=0){$('ov').hidden=true;pos=j;save();run()}};
 $('go').onclick=begin;$('od').onclick=()=>{$('ov').hidden=true;pos++;save();run()};
 $('more').onclick=()=>{if(typing)return skip();pos++;save();run()};
 $('dbox').onclick=()=>{if(typing)skip()};
@@ -427,7 +378,7 @@ $('rs').onclick=()=>{if(!rst){rst=true;$('rs').textContent='Yakin? Klik lagi unt
  [KEY,DONE,PEND].forEach(ls.del);ans={};pos=0;xp=0;streak=0;scored={};seg=1;done=false;rst=false;$('rs').textContent='Mulai dari awal';$('go').textContent='Mulai petualangan';$('ov').hidden=true;theme();show('start');hud()};
 HE.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='ch'+(i?'':' on');b.dataset.v=h[0];b.innerHTML='<b>'+h[0]+'</b>'+h[1];b.onclick=()=>{hero=h[0];document.querySelectorAll('#cls .ch').forEach(y=>y.classList.toggle('on',y===b));$('hero').textContent=hero;sfx('pick');save()};$('cls').append(b)});
 const d0=ls.get(DONE),s0=ls.get(KEY);
-if(d0){ans=d0.ans||{};xp=d0.xp||0;hero=d0.hero||hero;done=true;seg=CH.length;theme();show('ok');$('sh2').textContent=BD.map(b=>b[0]).join(' ');hud()}
-else{if(s0&&s0.ans){({ans,pos,xp,streak,scored,hero,seg}=s0);$('go').textContent='Lanjutkan petualangan';document.querySelectorAll('#cls .ch').forEach(y=>y.classList.toggle('on',y.dataset.v===hero))}theme();hud()}
+if(d0){ans=d0.ans||{};xp=d0.xp||0;hero=d0.hero||hero;if(!HE.some(h=>h[0]===hero))hero=HE[0][0];done=true;seg=CH.length;theme();show('ok');$('sh2').textContent=BD.map(b=>b[0]).join(' ');hud()}
+else{if(s0&&s0.ans&&s0.sig===SIG){({ans,pos,xp,streak,scored,hero,seg}=s0);if(!HE.some(h=>h[0]===hero))hero=HE[0][0];$('go').textContent='Lanjutkan petualangan';document.querySelectorAll('#cls .ch').forEach(y=>y.classList.toggle('on',y.dataset.v===hero))}theme();hud()}
 </script>
 </body></html>
